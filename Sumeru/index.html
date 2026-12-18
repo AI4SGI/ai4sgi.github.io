@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sumeru-4B · Pushing the Frontier of Scientific Reasoning at 4B Scale</title>
+  <meta name="description" content="A 4B model for scientific reasoning from the AI4SGI Team at Shanghai AI Laboratory. Read the paper, explore benchmark scores, and work through examples from training.">
+  <link rel="icon" href="./assets/summit.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://ai4sgi.github.io/Sumeru/">
+  <meta name="theme-color" content="#fcfaf6">
+  <meta property="og:title" content="Sumeru-4B · Scientific Reasoning at 4B Scale">
+  <meta property="og:description" content="A single compact model for mathematics, physics, chemistry, biology, and scientific coding.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ai4sgi.github.io/Sumeru/">
+  <meta property="og:image" content="https://ai4sgi.github.io/Sumeru/assets/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="font" href="./assets/fonts/SourceSerif4.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="paper.css">
+</head>
+<body>
+  <svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="document" viewBox="0 0 24 24"><path d="M14 2H5a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V8zM14 2v6h6M8 12h8M8 16h6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 4v-.5A1.5 1.5 0 0 0 14.5 2h-11A1.5 1.5 0 0 0 2 3.5v11A1.5 1.5 0 0 0 3.5 16H4"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.24.78-.55v-2.14c-3.18.7-3.85-1.35-3.85-1.35-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.16.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.33.96.11-.74.4-1.25.73-1.54-2.55-.29-5.23-1.27-5.23-5.65 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.15 1.18a10.85 10.85 0 0 1 5.75 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.58.23 2.75.12 3.04.73.8 1.18 1.83 1.18 3.08 0 4.39-2.69 5.35-5.25 5.64.41.36.78 1.06.78 2.14v3.13c0 .3.2.66.8.55A11.45 11.45 0 0 0 12 .8Z"/></symbol>
+    <symbol id="download-icon" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  </svg>
+  <a class="skip" href="#training">Skip to research</a>
+  <header class="mast">
+    <div class="topline">
+      <a href="#top" class="mark"><img width="53" height="36" src="./assets/summit.svg" alt="">Sumeru</a>
+      <button class="hamburger" aria-expanded="false" aria-label="Open navigation" aria-controls="navigation"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <nav id="navigation" aria-label="Page sections">
+        <a href="#overview">Overview</a>
+        <a href="#training">Training</a>
+        <a href="#results">Results</a>
+        <a href="#examples">Examples</a>
+        <a href="#citation">Citation</a>
+        <a class="repo" href="https://github.com/AI4SGI/ai4sgi.github.io/tree/main/Sumeru" target="_blank" rel="noopener"><svg><use href="#github"/></svg>GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section id="overview" class="cover" aria-labelledby="title">
+      <div class="landscape" aria-hidden="true">
+        <img src="./assets/sumeru.png" width="1984" height="793" alt="" fetchpriority="high">
+        <div class="mist"></div><div class="mist far"></div>
+        <canvas id="lake"></canvas>
+      </div>
+      <div class="title-block">
+        <p class="lab">AI4SGI <span></span> Shanghai AI Laboratory</p>
+        <h1 id="title">Sumeru<span>-</span>4B<img src="./assets/seal.svg" width="38" height="72" alt=""></h1>
+        <p class="subtitle">Pushing the Frontier of Scientific Reasoning at 4B Scale</p>
+        <p class="names">Shengji&nbsp;Tang<sup>*</sup><i>, </i>Haonan&nbsp;He<sup>*</sup><i>, </i>Yichen&nbsp;Jiang<i>, </i>Weihao&nbsp;Lin<i>, </i>Fangchen&nbsp;Yu<i class="narrow">,</i><br>
+          Wenlong&nbsp;Zhang<i>, </i>Shufei&nbsp;Zhang<i>, </i>Wanli&nbsp;Ouyang<i>, </i>Bo&nbsp;Zhang<i>, </i>Peng&nbsp;Ye<sup>†</sup></p>
+        <p class="credit"><span><sup>*</sup> Equal contribution</span><span><sup>†</sup> Project lead</span></p>
+        <div class="links">
+          <a class="read" href="./assets/paper.pdf" target="_blank" rel="noopener"><svg><use href="#document"/></svg>Paper</a>
+          <a href="https://huggingface.co/AI4SGI/Sumeru" target="_blank" rel="noopener"><img src="./assets/huggingface.png" width="21" height="21" alt="">Hugging Face</a>
+          <a href="https://modelscope.cn/models/AI4SGI/Sumeru" target="_blank" rel="noopener"><img src="./assets/modelscope.png" width="21" height="21" alt="">ModelScope</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="paper">
+      <section id="training" aria-labelledby="method-title">
+        <div class="section-head">
+          <div><p class="eyebrow">Training</p><h2 id="method-title">How Sumeru learns</h2></div>
+        </div>
+        <p class="intro">In the Vimalakīrti Sūtra, a mustard seed holds all of Mount Sumeru. Our question is how to fit the reasoning skills of several scientific specialists into one model with four billion parameters.</p>
+        <div id="journey" class="journey" tabindex="-1" aria-label="Training animation" role="region">
+          <div class="transport" role="group" aria-label="Training stages">
+            <div class="stages">
+              <button data-step="0">Proof SFT</button>
+              <button data-step="1">ER-OPD</button>
+              <button data-step="2">Domain RL</button>
+              <button data-step="3">MOPD</button>
+            </div>
+          </div>
+          <div class="scene">
+          <div class="map" role="group" aria-label="Interactive training schematic. Select a model to inspect its role.">
+            <svg class="rivers" aria-hidden="true"></svg>
+            <div id="nodes"></div>
+          </div>
+          <div id="lesson"></div>
+          </div>
+          <div class="story">
+            <div id="story-copy">
+              <h3>Four specialists, one student</h3>
+              <p>Start with mathematical proofs, preserve exploration during distillation, and train specialists for different disciplines. Select a teacher to follow its contribution to the final 4B model.</p>
+            </div>
+            <div class="evidence">
+              <button id="evidence" class="figure-link" data-figure="domain-training">Specialist training curves</button>
+              <button id="compare-teacher" class="figure-link" hidden>Compare scores</button>
+            </div>
+          </div>
+        </div>
+        <figure class="framework">
+          <figcaption><h3>Training framework</h3><p>Four specialists and a frozen self-teacher guide a single 4B student. Each prompt receives feedback from one teacher.</p></figcaption>
+          <div tabindex="0" role="region" aria-label="Training framework from the paper">
+            <img src="./assets/framework.svg" width="940" height="399" loading="lazy" alt="Proof SFT and entropy-regularized on-policy distillation prepare the shared model for domain RL. Multi-teacher distillation combines the resulting expertise in Sumeru-4B.">
+          </div>
+        </figure>
+      </section>
+
+      <section id="results">
+        <div class="label"><h2>Results</h2></div>
+        <div class="intro">Sumeru-4B leads all nine compact baselines and Qwen3.5-9B across eight scientific benchmarks. On AMO-Bench, it ranks first among all 17 models with <strong>63.00</strong>, compared with 53.00 for Qwen3.5-35B-A3B.</div>
+        <div class="suites" role="group" aria-label="Benchmark group">
+          <button data-suite="science" aria-pressed="true">Scientific reasoning</button>
+          <button data-suite="teachers" aria-pressed="false">Teacher comparison</button>
+          <button data-suite="general" aria-pressed="false">Broader reasoning</button>
+        </div>
+        <div class="chart-top">
+          <div class="legend"><b>Sumeru-4B</b><span>vs.</span><label><select id="baseline" aria-label="Choose a comparison model"></select><svg aria-hidden="true"><use href="#chev"/></svg></label></div>
+          <div id="table-key" hidden><span>Highest score</span><button id="unsort" hidden>Reset order</button></div>
+          <button id="show-all" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 10h20M2 15h20M9 4v16"/></svg><span>Full table</span></button>
+        </div>
+        <div id="plot" aria-live="polite"></div>
+        <div class="source"><p id="metric-note"></p><button id="download"><svg><use href="#download-icon"/></svg>Download CSV</button></div>
+        <noscript>All benchmark scores are in <a href="assets/paper.pdf#page=12">the paper</a>.</noscript>
+      </section>
+      <section id="examples">
+        <div class="label"><h2>Training examples</h2></div>
+        <p class="intro">Four training problems and their reference answers from the domain-specific reinforcement learning stage.</p>
+        <div class="cases">
+          <details name="case" open>
+            <summary><em>Physics</em><span>Small vertical oscillations</span><svg><use href="#chev"/></svg></summary>
+            <div class="case-content">
+              <div><h4>Problem</h4><p>An elevator of mass <var>M</var> hangs from a rope of negligible mass. The tension is <var>F</var>(<var>ℓ</var>) = <var>βℓ</var>², where <var>ℓ</var> is the extension from the rope’s natural length and <var>β</var> &gt; 0. Find the period of small vertical oscillations about equilibrium.</p>
+                <svg class="sketch" viewBox="0 0 300 105" role="img" aria-label="The rope extends by u below the equilibrium position.">
+                  <path d="M55 6H235M100 6V45M200 6V64"/><path stroke-dasharray="3 4" d="M60 60H250M167 79H250"/>
+                  <g fill="var(--paper)"><rect x="80" y="45" width="40" height="30" rx="3"/><rect x="180" y="64" width="40" height="30" rx="3"/></g>
+                  <path stroke="var(--red)" d="M242 60v19m-4-19h8m-8 19h8"/>
+                  <g fill="currentColor" stroke="none" text-anchor="middle"><text x="100" y="65">M</text><text x="200" y="84">M</text><text x="87" y="30">ℓ₀</text><text x="257" y="74" fill="var(--red)">u</text></g>
+                </svg>
+              </div>
+              <div><h4>Reference answer</h4><p>At the equilibrium extension <var>ℓ</var>₀, <var>βℓ</var>₀² = <var>Mg</var>. A small displacement <var>u</var> changes the tension by</p>
+                <p class="formula">β(ℓ₀ + u)² − βℓ₀² = 2βℓ₀u + βu².</p>
+                <p>Keeping terms linear in <var>u</var> yields <var>Mü</var> = −2<var>βℓ</var>₀<var>u</var> and hence the period</p>
+                <math display="block"><mi>T</mi><mo>=</mo><mn>2</mn><mi>π</mi><msqrt><mfrac><mi>M</mi><mrow><mn>2</mn><mi>β</mi><msub><mi>ℓ</mi><mn>0</mn></msub></mrow></mfrac></msqrt><mo>.</mo></math>
+              </div>
+            </div>
+          </details>
+          <details name="case">
+            <summary><em>Chemistry</em><span>Molecular orbital symmetry</span><svg><use href="#chev"/></svg></summary>
+            <div class="case-content">
+              <div><h4>Problem</h4><p>Place H₂O in the <var>yz</var> plane with the <var>z</var> axis along the <var>C</var>₂ axis. Classify the hydrogen 1s combinations</p>
+                <p class="formula">ϕ₁ = ψ<sub>A1s</sub> + ψ<sub>B1s</sub> &nbsp; and &nbsp; ϕ₂ = ψ<sub>A1s</sub> − ψ<sub>B1s</sub></p>
+                <p>under <var>C</var><sub>2v</sub>. Which oxygen orbitals (2s, 2p<sub>x</sub>, 2p<sub>y</sub>, 2p<sub>z</sub>) can mix with each?</p></div>
+              <div><h4>Reference answer</h4><p>The symmetric combination <var>ϕ</var>₁ has <var>A</var>₁ symmetry and mixes with oxygen 2s and 2p<sub>z</sub>.</p><p>The antisymmetric combination <var>ϕ</var>₂ transforms as <var>y</var>, has <var>B</var>₂ symmetry, and mixes with 2p<sub>y</sub>. Neither combination matches the <var>B</var>₁ symmetry of 2p<sub>x</sub>.</p></div>
+            </div>
+          </details>
+          <details name="case">
+            <summary><em>Biology</em><span>Atmospheric oxygen isotopes</span><svg><use href="#chev"/></svg></summary>
+            <div class="case-content">
+              <div><h4>Problem</h4><p>How do photosynthesis and respiration affect the isotopic composition of atmospheric oxygen? Explain the Dole effect and distinguish mass-dependent from mass-independent fractionation.</p></div>
+              <div><h4>Reference answer</h4><p>Photosynthesis supplies oxygen derived from water, and respiration preferentially consumes oxygen containing ¹⁶O. The residual oxygen is enriched in ¹⁸O, contributing to the Dole effect.</p><p>This biological fractionation follows isotope mass. Stratospheric photochemistry introduces a mass-independent ¹⁷O anomaly, with atmospheric oxygen depleted in ¹⁷O relative to the mass-dependent relation.</p></div>
+            </div>
+          </details>
+          <details name="case">
+            <summary><em>Scientific coding</em><span>Mesh segmentation validation</span><svg><use href="#chev"/></svg></summary>
+            <div class="case-content">
+              <div><h4>Problem</h4><p>Implement a mesh segmentation and validation pipeline in four successive subproblems.</p>
+                <ol>
+                  <li>Build the unit-weight vertex adjacency <var>A</var> from triangular faces and return <var>L</var> = <var>D</var> − <var>A</var>.</li>
+                  <li>Compute the ratio of the largest eigenvalue of <var>L</var> to its smallest nonzero eigenvalue.</li>
+                  <li>Use the Fiedler vector of <var>L</var> to label vertices 1 for positive entries and 0 otherwise.</li>
+                  <li>Compare with reference labels using the Rand index and variation of information computed from scratch.</li>
+                </ol></div>
+              <div><h4>Reference approach</h4><p>Construct a symmetric unit-weight adjacency matrix and set <var>D</var><sub>ii</sub> = ∑<sub>j</sub> <var>A</var><sub>ij</sub>. Sort the eigenvalues of <var>L</var> = <var>D</var> − <var>A</var> and divide the largest by the smallest nonzero eigenvalue. Threshold the Fiedler vector, corresponding to the second-smallest eigenvalue, at zero.</p>
+                <p>Compute the Rand index as the fraction of vertex pairs on which the two partitions agree. Compute variation of information from their contingency matrix as</p>
+                <p class="formula">H(C) + H(C<sup>★</sup>) − 2I(C; C<sup>★</sup>)</p>
+                <p>for the predicted partition <var>C</var> and reference partition <var>C</var><sup>★</sup>. The training record evaluates implementations with executable tests.</p></div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section id="citation">
+        <div class="label"><h2>Citation</h2><button class="copy" id="bib"><svg><use href="#copy"/></svg><span aria-live="polite">Copy BibTeX</span></button></div>
+        <pre tabindex="0"><code id="citation-text">@misc{tang2026sumeru,
+  title  = {{Sumeru-4B}: Pushing the Frontier of Scientific Reasoning at {4B} Scale},
+  author = {Shengji Tang and Haonan He and Yichen Jiang and Weihao Lin and
+            Fangchen Yu and Wenlong Zhang and Shufei Zhang and
+            Wanli Ouyang and Bo Zhang and Peng Ye},
+  year   = {2026},
+  eprint = {2612.22238},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.LG},
+  url    = {https://arxiv.org/abs/2612.22238}
+}</code></pre>
+      </section>
+    </div>
+  </main>
+  <footer class="paper"><a class="mark" href="#top"><img width="42" height="30" src="./assets/summit.svg" alt="">Sumeru</a><p>AI4SGI Team, Shanghai AI Laboratory</p><a href="#top">Back to top</a></footer>
+  <dialog aria-labelledby="figure-title">
+    <div class="dialog-head"><h3 id="figure-title"></h3><button aria-label="Close figure"><svg><use href="#cross"/></svg></button></div>
+    <div class="zoom" tabindex="0"><img id="graphic" alt=""></div>
+    <p id="caption"></p>
+  </dialog>
+  <script src="./scores.js"></script>
+  <script src="./reader.js"></script>
+  <script src="./journey.js"></script>
+</body>
+</html>
