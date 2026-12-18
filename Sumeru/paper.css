@@ -442,6 +442,8 @@ h2{font-weight:470}
 #lesson{position:absolute;left:3%;width:44%;top:67%;height:30%;display:grid;align-items:center;pointer-events:none}
 #lesson>div{--accent:#28605f;border-left:2px solid var(--accent);padding:0 0 0 20px}
 #lesson small{display:block;font:600 .78rem/1.3 var(--sans);letter-spacing:.065em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+#lesson small var{text-transform:none;letter-spacing:normal;font:italic 1rem var(--serif)}
+#lesson .proof-sum{display:block;width:min(15.625rem,100%);height:auto}
 #lesson math{font-size:1.17rem;margin:0;max-width:100%;text-align:left;justify-content:start}
 .bars{display:grid;align-items:center;grid-template-columns:auto minmax(60px,1fr) auto;gap:4px 12px;font-size:.88rem;font-variant-numeric:tabular-nums;max-width:330px}
 .bars i{background:#97aeb3;height:7px;width:var(--w);border-radius:0 4px 4px 0;transform-origin:left}
@@ -472,7 +474,7 @@ h2{font-weight:470}
 details[open] summary svg{transform:rotate(180deg)}
 @media(prefers-reduced-motion:no-preference){
  #lesson>div{animation:rise .4s ease-out}
- #lesson math[display]{animation:reveal 1.45s ease-out}
+ #lesson .proof-sum{animation:reveal 1.45s ease-out}
  .bars i{animation:fillBar 1s ease-out both}
  .bars i:last-child{animation-delay:.38s}
  .oscillation svg:first-child path{transform-origin:19px 3px;animation:stretch .52s ease-in-out infinite alternate}

@@ -100,7 +100,7 @@
   const lesson=find("#lesson");
   const prompts=["Oscillation period","Mathematical reasoning","Orbital symmetry","Mesh segmentation","Proof construction"];
   const samples=[
-    ["Prove for positive a, b, c", `<math display="block"><munderover><mo>∑</mo><mtext>cyc</mtext><mrow/></munderover><mfrac><mrow><mi>a</mi><mi>b</mi></mrow><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow></mfrac><mo>≤</mo><mfrac><mrow><mn>3</mn><mo>(</mo><mi>a</mi><mi>b</mi><mo>+</mo><mi>b</mi><mi>c</mi><mo>+</mo><mi>c</mi><mi>a</mi><mo>)</mo></mrow><mrow><mn>2</mn><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>+</mo><mi>c</mi><mo>)</mo></mrow></mfrac></math>`],
+    ["Prove for positive <var>a, b, c</var>", `<img class="proof-sum" src="./assets/proof-cyclic.svg" width="250" height="60" alt="The cyclic sum of ab/(a+b) is at most 3(ab+bc+ca) / (2(a+b+c)).">`],
     ["Top 20 + tail entropy · nats", `<div class="bars" title="Mean entropy on matched prefixes (nats)"><span>Proof-SFT</span><i style="--w:48.905%"></i>0.134<span>ER-OPD</span><i style="--w:100%"></i>0.274</div>`],
   ];
   // The physics run supplies both the early physics and later math checkpoints.
